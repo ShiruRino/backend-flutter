@@ -26,6 +26,7 @@
               <th>Email</th>
               <th>Majore</th>
               <th>Status</th>
+              <th>Choose Majore</th>
             </tr>
           </thead>
           <tbody class="text-center">
@@ -33,7 +34,6 @@
               $no = 1;
             @endphp
             @foreach ($students as $i)
-            {{-- @if ($i->id_majore == Auth::user()->id_majore) --}}
             <tr>
               <td>{{ $no++ }}</td>
               <td>
@@ -48,8 +48,8 @@
               <td>{{ $i->email }}</td>
               <td>{{ $i->kejuruan }}</td>
               <td>{{ Str::upper($i->status) }}</td>
+              <td>{{ $i->majore->majores_name }}</td>
             </tr>
-            {{-- @endif --}}
             @endforeach
           </tbody>
         </table>

@@ -21,13 +21,14 @@
       <div class="col-8">
         <form action="{{ route('update.student.instructor', $student->id) }}" method="post">
           @csrf
+          @method('PUT')
           <label for="id_majore" class="form-label">Pilih jurusan</label>
           <select class="form-select" name="id_majore" id="id_majore" required>
             <option value="">--Pilih Jurusan--</option>
             @foreach ($majores as $i)
-            @if (Auth::user()->id_majore == $i->id)
-              <option value="{{ $i->id }}" {{$student->id_majore == $i->id ? 'selected' : ''}}>{{ $i->majores_name }}</option>
-            @endif
+            <option value="{{ $i->id }}" {{$student->id_majore == $i->id ? 'selected' : ''}}>{{ $i->majores_name }}</option>
+            {{-- @if (Auth::user()->id_majore == $i->id)
+            @endif --}}
             @endforeach
           </select>
           <label for="nama_lengkap" class="form-label">Nama Lengkap</label>
@@ -78,7 +79,7 @@
               <option value="tidak lolos" {{ $student->status == 'tidak lolos' ? 'selected' : '' }}>Tidak Lolos</option>
           </select>
 
-          <button type="submit" class="btn btn-primary mt-2">Kirim</button>
+          <button type="submit" class="btn btn-primary mt-2">Submit</button>
           <a href="{{ route('student.instructor') }}" class="btn btn-secondary mt-2">Back</a>
         </form>
       </div>

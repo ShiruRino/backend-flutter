@@ -25,9 +25,9 @@
           <select class="form-select" name="id_majore" id="id_majore" required>
             <option value="">--Pilih Jurusan--</option>
             @foreach ($majores as $i)
-            @if (Auth::user()->id_majore == $i->id)
-              <option value="{{ $i->id }}">{{ $i->majores_name }}</option>
-            @endif
+            <option value="{{ $i->id }}">{{ $i->majores_name }}</option>
+            {{-- @if (Auth::user()->id_majore == $i->id)
+            @endif --}}
             @endforeach
           </select>
           <label for="nama_lengkap" class="form-label">Nama Lengkap</label>

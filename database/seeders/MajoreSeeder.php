@@ -18,6 +18,7 @@ class MajoreSeeder extends Seeder
             ['majores_name' => 'Web Programming'],
             ['majores_name' => 'Bahasa Korea'],
             ['majores_name' => 'Jaringan Komputer'],
+            ['majores_name' => 'Desain Komunikasi Visual'],
         ];
         foreach ($majores as $v) {
             Majore::create([
