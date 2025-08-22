@@ -80,7 +80,7 @@
           </select>
 
           <button type="submit" class="btn btn-primary mt-2">Submit</button>
-          <a href="{{ route('student.instructor') }}" class="btn btn-secondary mt-2">Back</a>
+          <a href="{{ route('index.student.instructor') }}" class="btn btn-secondary mt-2">Back</a>
         </form>
       </div>
     </div>

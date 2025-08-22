@@ -61,7 +61,7 @@ class InstructorController extends Controller
         }
         Student::create($request->all());
 
-        return redirect()->route('student.instructor');
+        return redirect()->route('index.student.instructor');
     }
 
     /**
@@ -110,7 +110,7 @@ class InstructorController extends Controller
         }
         $student->update($request->all());
 
-        return redirect()->route('student.instructor');
+        return redirect()->route('index.student.instructor');
     }
 
     /**
@@ -120,6 +120,6 @@ class InstructorController extends Controller
     {
         $student = Student::findOrFail($id);
         $student->delete();
-        return redirect()->route('student.instructor');
+        return redirect()->route('index.student.instructor');
     }
 }
