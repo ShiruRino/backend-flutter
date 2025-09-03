@@ -69,7 +69,20 @@ class ApiInstrukturController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $student = Student::find($id);
+        if(!$student) {
+            return response()->json([
+                'status' => false,
+                'message' => "Data tidak ditemukan",
+            ], 404);
+
+        }
+
+        return response()->json([
+            'status' => true,
+            'data' => $student,
+        ]);
+
     }
 
     /**
@@ -85,8 +98,41 @@ class ApiInstrukturController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
-    }
+         $student = Student::findOrFail($id);
+        $rules = [
+            'nama_lengkap' => 'required',
+            'id_majore' => 'required',
+            'nik' => 'required',
+            'kartu_keluarga' => 'required',
+            'jenis_kelamin' => 'required',
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required',
+            'pendidikan_terakhir' => 'required',
+            'nama_sekolah' => 'required',
+            'kejuruan' => 'required',
+            'nomor_hp' => 'required',
+            'email' => 'required',
+            'aktivitas_saat_ini' => 'nullable',
+            'status' => 'required'
+        ];
+        $validator = Validator::make($request->all(), $rules);
+        if ($validator->fails()){
+            return response()->json([
+                'status' => false,
+                'message' => 'Data gagal di Update',
+                'errors' => $validator->errors(),
+            ],422);
+    };
+
+    $student->fill($request-> all());
+    $student->save();
+
+    return response()->json([
+        'status' => true,
+        'message' =>"Data berhasil di Update",
+        'data'=> $student
+    ]);
+}
 
     /**
      * Remove the specified resource from storage.
