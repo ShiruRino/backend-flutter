@@ -67,9 +67,13 @@ class ApiInstrukturController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($email)
     {
-        $student = Student::find($id);
+        //
+    }
+    public function showEmail($email)
+    {
+        $student = Student::where('email',$email)->get();
         if(!$student) {
             return response()->json([
                 'status' => false,
@@ -82,7 +86,6 @@ class ApiInstrukturController extends Controller
             'status' => true,
             'data' => $student,
         ]);
-
     }
 
     /**
@@ -139,6 +142,11 @@ class ApiInstrukturController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $student = Student::findOrFail($id);
+        $student->delete();
+        return response()->json([
+            'status' => true,
+            'message' => "Data has been deleted successfully"
+        ]);
     }
 }

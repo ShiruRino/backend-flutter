@@ -8,10 +8,7 @@ use App\Http\Controllers\ApiInstrukturController;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
-Route::get('students', [ApiInstrukturController::class,'index']);
-Route::post('students', [ApiInstrukturController::class,'store']);
-Route::get('student/{id}', [ApiInstrukturController::class,'show']);
-Route::put('student/{id}', [ApiInstrukturController::class,'update']);
-Route::delete('student/{id}', [ApiInstrukturController::class,'destroy']);
+Route::apiResource('students', ApiInstrukturController::class);
+Route::get('students/email/{email}', [ApiInstrukturController::class,'showEmail']);
 
 Route::post('login', [ApiAuthController::class, 'login']);
